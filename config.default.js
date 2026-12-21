@@ -5,6 +5,8 @@ export const BLOG_DOMAINS = [
 ];
 
 export const BLOGGER_COOKIE_NAME = "_ns";
+export const BLOGGER_COOKIE_VALUE = "2";
+export const COOKIE_EXPIRY_DAYS = 400; // Chrome caps cookie lifetime at 400 days
 
 // Delay (in minutes) before running the startup check
 // export const STARTUP_DELAY_MINUTES = 1;  // 

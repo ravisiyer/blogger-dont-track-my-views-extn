@@ -1,8 +1,8 @@
-import { BLOG_DOMAINS, BLOGGER_COOKIE_NAME, STARTUP_DELAY_MINUTES } from "./config.js";
+import { BLOG_DOMAINS, BLOGGER_COOKIE_NAME, BLOGGER_COOKIE_VALUE, STARTUP_DELAY_MINUTES } from "./config.js";
 import { checkBlogs, updateBadge } from "./utils.js";
 
 async function updateBadgeAndToast(showToast = false) {
-  const results = await checkBlogs(BLOG_DOMAINS, BLOGGER_COOKIE_NAME);
+  const results = await checkBlogs(BLOG_DOMAINS, BLOGGER_COOKIE_NAME, BLOGGER_COOKIE_VALUE);
   await updateBadge(results);
 
   const missingCount = results.filter(r => !r.hasCookie).length;
