@@ -1,19 +1,22 @@
-# Blogger Don't Track My Views Checker
+# Blogger Don't Track My Views
 
-A Chrome Extension to check whether Blogger is tracking your own pageviews across multiple blogs.  
+A Chrome Extension to check whether Blogger is tracking your own pageviews across multiple blogs, and restore the "Don't track my views" cookie directly from the popup.
 
 ## Features
 
-- Displays the `_ns` cookie status for each configured Blogger blog.
-  - If the cookie is **set**, Blogger is *not* tracking your own views.  
-  - If the cookie is **absent**, Blogger *is* tracking your own views.
-- Shows a **popup** with detailed ON/OFF status when you click the extension icon.
+- Checks the `_ns` cookie status (and verifies its value matches `BLOGGER_COOKIE_VALUE`, default `"2"`) for each configured Blogger blog.
+  - If the cookie is **set** with the expected value, Blogger is *not* tracking your own views.
+  - If the cookie is **absent** (or has an unexpected value), Blogger may be tracking your own views.
+- Shows a **popup** with detailed ON/OFF status, cookie value, and expiration (`Expires YYYY-MM-DD` or `Session`) when you click the extension icon.
+- Lets you restore missing or mismatched cookies right from the popup:
+  - Click **`Set`** next to an individual blog to set its cookie (`path=/`, persistent up to Chrome's 400-day cap).
+  - Click **`Set All Missing`** when more than one blog needs fixing.
+  - The popup status and toolbar badge refresh immediately after setting.
 - Displays a **badge** on the extension icon:
-  - **Green tick (✓)** if all blogs have `_ns` cookie set.
-  - **Red number** showing how many blogs do **not** have the cookie.
-- Automatically shows a **toast notification** at Chrome startup if one or more blogs are tracking your views.
+  - **Green tick (✓)** if all blogs have the expected `_ns` cookie set.
+  - **Red number** showing how many blogs do **not** have the expected cookie.
+- Automatically shows a **toast notification** at Chrome startup if one or more blogs may be tracking your views.
 - Startup check is **delayed by a configurable amount of time** (default 5 seconds) to avoid slowing down Chrome startup.
-- Popup always provides **on-demand detailed status** for all configured blogs.
 
 ## Installation
 
@@ -28,7 +31,7 @@ A Chrome Extension to check whether Blogger is tracking your own pageviews acros
 
 ## Configuration
 
-- The extension currently checks the following blogs by default:
+- The extension checks the following blogs by default (see `config.default.js`):
 
   ```text
   https://ravisiyer.blogspot.com
@@ -36,27 +39,26 @@ A Chrome Extension to check whether Blogger is tracking your own pageviews acros
   https://raviswdev.blogspot.com
   ```
 
-- Configuration options are in config.js:
+- Configuration options are in `config.js`:
 
-  - BLOG_DOMAINS: list of blogs to check.
+  - `BLOG_DOMAINS`: list of blogs to check.
+  - `BLOGGER_COOKIE_NAME`: the name of the Blogger cookie (default `"_ns"`).
+  - `BLOGGER_COOKIE_VALUE`: expected value of the cookie when tracking is disabled (default `"2"`).
+  - `COOKIE_EXPIRY_DAYS`: lifetime in days when setting the cookie (default `400`, Chrome's maximum cookie lifetime cap).
+  - `STARTUP_DELAY_MINUTES`: delay before the startup check (default `5 / 60` = 5 seconds).
 
-  - BLOGGER_COOKIE_NAME: the name of the Blogger cookie (default _ns).
+- After editing `config.js`, click the **Reload** icon for the extension on `chrome://extensions/` so the background service worker picks up the changes.
 
-  - STARTUP_DELAY_MINUTES: delay before the startup check (default 5 / 60 = 5 seconds).
+- `config.default.js` is a clean fallback copy of the default configuration.
+  - If your `config.js` becomes unusable or you want to reset, simply delete it and copy `config.default.js` as a fresh `config.js`.
 
-- To check other blogs or adjust cookie name/startup delay, edit config.js accordingly.
-
-- config.default.js is a clean fallback copy of the default configuration.
-
-  - If your config.js becomes unusable or you want to reset, simply delete it and copy config.default.js as a fresh config.js.
-
-- Permissions in manifest.json:  
-  - By default, the extension’s `manifest.json` provides permission for **all `blogspot.com` blogs** (`https://*.blogspot.com/*`).  
-  - If you want to track blogs on other domains, you will need to update `manifest.json` to include the corresponding host permissions.
+- Permissions in `manifest.json`:
+  - By default, the extension’s `manifest.json` provides permission for **all `blogspot.com` blogs** (`https://*.blogspot.com/*`).
+  - If you want to check or set cookies for blogs on other domains, you will need to update `manifest.json` to include the corresponding host permissions.
 
 ## Author and Background
 
-Ravi S. Iyer with assistance from ChatGPT. 
+Ravi S. Iyer with assistance from ChatGPT (initially) and later Gemini (Helium High). 
 
 For more context, see the associated blog post: [Blogger's Don't track my views setting gets reset after some time - Probable cause; Chrome extn for notification if reset](https://raviswdev.blogspot.com/2025/09/bloggers-dont-track-my-views-setting.html)
 

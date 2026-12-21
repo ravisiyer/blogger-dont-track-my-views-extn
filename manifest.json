@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Blogger Don't Track My Views Checker",
-  "version": "1.4",
-  "description": "Logs whether Blogger is tracking your own pageviews for multiple blogs.",
+  "name": "Blogger Don't Track My Views",
+  "version": "1.5",
+  "description": "Checks whether Blogger is tracking your own pageviews for multiple blogs and lets you restore the Don't Track cookie.",
   "permissions": [
     "cookies",
     "storage",
@@ -28,7 +28,7 @@
       "32": "icons/icon32.png",
       "48": "icons/icon48.png"
     },
-    "default_title": "Check Blogger Don't Track",
+    "default_title": "Blogger Don't Track My Views",
     "default_popup": "popup.html"
   }
 }
