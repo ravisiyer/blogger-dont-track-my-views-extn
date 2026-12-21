@@ -8,6 +8,9 @@ export const BLOGGER_COOKIE_NAME = "_ns";
 export const BLOGGER_COOKIE_VALUE = "2";
 export const COOKIE_EXPIRY_DAYS = 400; // Chrome caps cookie lifetime at 400 days
 
-// Delay (in minutes) before running the startup check
+// Set to false to disable the automatic check on Chrome startup (useful on low-power machines)
+export const ENABLE_STARTUP_CHECK = true;
+
+// Delay (in minutes) before running the startup check (used when ENABLE_STARTUP_CHECK is true)
 // export const STARTUP_DELAY_MINUTES = 1;  // 
 export const STARTUP_DELAY_MINUTES = 5 / 60; // 5 seconds

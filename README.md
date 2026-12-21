@@ -15,8 +15,9 @@ A Chrome Extension to check whether Blogger is tracking your own pageviews acros
 - Displays a **badge** on the extension icon:
   - **Green tick (✓)** if all blogs have the expected `_ns` cookie set.
   - **Red number** showing how many blogs do **not** have the expected cookie.
+  - **Gray question mark (?)** on startup, install, update, or reload until a check runs in the current session.
 - Automatically shows a **toast notification** at Chrome startup if one or more blogs may be tracking your views.
-- Startup check is **delayed by a configurable amount of time** (default 5 seconds) to avoid slowing down Chrome startup.
+- Startup check is **delayed by a configurable amount of time** (default 5 seconds) to avoid slowing down Chrome startup, and can be **disabled entirely** (`ENABLE_STARTUP_CHECK = false`) so the extension only runs when you open the popup (helpful on low-power machines).
 
 ## Installation
 
@@ -45,9 +46,12 @@ A Chrome Extension to check whether Blogger is tracking your own pageviews acros
   - `BLOGGER_COOKIE_NAME`: the name of the Blogger cookie (default `"_ns"`).
   - `BLOGGER_COOKIE_VALUE`: expected value of the cookie when tracking is disabled (default `"2"`).
   - `COOKIE_EXPIRY_DAYS`: lifetime in days when setting the cookie (default `400`, Chrome's maximum cookie lifetime cap).
-  - `STARTUP_DELAY_MINUTES`: delay before the startup check (default `5 / 60` = 5 seconds).
+  - `ENABLE_STARTUP_CHECK`: set to `true` (default) to run the delayed check on Chrome startup, or `false` to disable automatic startup checks (the extension will only check when you click the icon).
+  - `STARTUP_DELAY_MINUTES`: delay before the startup check when `ENABLE_STARTUP_CHECK` is `true` (default `5 / 60` = 5 seconds).
 
-- After editing `config.js`, click the **Reload** icon for the extension on `chrome://extensions/` so the background service worker picks up the changes.
+- After editing `config.js`, click the **Reload** icon (`↻`) for the extension on `chrome://extensions/` so the background service worker picks up the changes.
+
+- **Testing startup behavior:** Fully exit Chrome using the menu (**`⋮` → Exit**) and then reopen it, rather than just closing the window with **`X`**. If Chrome stays running in the background, reopening a window does not trigger `chrome.runtime.onStartup`.
 
 - `config.default.js` is a clean fallback copy of the default configuration.
   - If your `config.js` becomes unusable or you want to reset, simply delete it and copy `config.default.js` as a fresh `config.js`.

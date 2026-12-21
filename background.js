@@ -1,4 +1,10 @@
-import { BLOG_DOMAINS, BLOGGER_COOKIE_NAME, BLOGGER_COOKIE_VALUE, STARTUP_DELAY_MINUTES } from "./config.js";
+import {
+  BLOG_DOMAINS,
+  BLOGGER_COOKIE_NAME,
+  BLOGGER_COOKIE_VALUE,
+  ENABLE_STARTUP_CHECK,
+  STARTUP_DELAY_MINUTES
+} from "./config.js";
 import { checkBlogs, updateBadge } from "./utils.js";
 
 async function updateBadgeAndToast(showToast = false) {
@@ -17,8 +23,25 @@ async function updateBadgeAndToast(showToast = false) {
   }
 }
 
-// Schedule a one-shot alarm after configured delay
+function setUnknownBadge() {
+  chrome.action.setBadgeText({ text: "?" });
+  chrome.action.setBadgeBackgroundColor({ color: "gray" });
+}
+
+// Show unknown badge on install, update, or reload until a check runs
+chrome.runtime.onInstalled.addListener(() => {
+  setUnknownBadge();
+});
+
+// Schedule a one-shot alarm after configured delay (if enabled)
 chrome.runtime.onStartup.addListener(() => {
+  // Replace any persisted badge from the previous session until a check runs
+  setUnknownBadge();
+
+  if (!ENABLE_STARTUP_CHECK) {
+    chrome.alarms.clear("delayedCheck");
+    return;
+  }
   chrome.alarms.create("delayedCheck", { delayInMinutes: STARTUP_DELAY_MINUTES });
   // chrome.alarms.create("delayedCheck", { delayInMinutes: 1 });
   // chrome.alarms.create("delayedCheck", { delayInMinutes: 5 / 60 });
@@ -27,7 +50,9 @@ chrome.runtime.onStartup.addListener(() => {
 // When the alarm fires, do the check once
 chrome.alarms.onAlarm.addListener(alarm => {
   if (alarm.name === "delayedCheck") {
-    updateBadgeAndToast(true);
+    if (ENABLE_STARTUP_CHECK) {
+      updateBadgeAndToast(true);
+    }
     // optional: clear the alarm explicitly, though it auto-clears after firing once
     chrome.alarms.clear("delayedCheck");
   }
