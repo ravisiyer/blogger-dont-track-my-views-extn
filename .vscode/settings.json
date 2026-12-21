@@ -4,5 +4,12 @@
   "powershell.startAutomatically": false,
 
   // Optional: keep your usual integrated terminal (adjust if needed)
-  "terminal.integrated.defaultProfile.windows": "PowerShell"
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  "spellright.language": [
+    "en"
+  ],
+  "spellright.documentTypes": [
+    "latex",
+    "plaintext"
+  ]
 }

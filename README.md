@@ -60,6 +60,10 @@ A Chrome Extension to check whether Blogger is tracking your own pageviews acros
   - By default, the extension’s `manifest.json` provides permission for **all `blogspot.com` blogs** (`https://*.blogspot.com/*`).
   - If you want to check or set cookies for blogs on other domains, you will need to update `manifest.json` to include the corresponding host permissions.
 
+## Design Notes & Future Ideas
+
+For design decisions (such as the gray `?` badge, `ENABLE_STARTUP_CHECK`, and Chrome's 400-day cookie cap) and discussion of a possible future Options UI, see [DESIGN_NOTES.md](DESIGN_NOTES.md).
+
 ## Author and Background
 
 Ravi S. Iyer with assistance from ChatGPT (initially) and later Gemini (Helium High). 
