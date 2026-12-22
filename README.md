@@ -60,6 +60,19 @@ A Chrome Extension to check whether Blogger is tracking your own pageviews acros
   - By default, the extension’s `manifest.json` provides permission for **all `blogspot.com` blogs** (`https://*.blogspot.com/*`).
   - If you want to check or set cookies for blogs on other domains, you will need to update `manifest.json` to include the corresponding host permissions.
 
+## Building a Release
+
+To package the extension into a zip archive containing only the files needed for installation (`manifest.json`, `background.js`, `popup.html`, `popup.js`, `config.js`, `config.default.js`, `utils.js`, and `icons/`), run the PowerShell script from the repository root:
+
+```powershell
+.\make-release.ps1
+```
+
+This creates `dont-track-my-views.zip` in the repo root (ignored by `.gitignore`).
+
+- If `dont-track-my-views.zip` already exists, delete or move it before running the script (otherwise it exits with an error). [old-ext-zips](./old-ext-zips/) folder holds older versions of extension zip files.
+- The script includes your current `config.js` as-is, so double-check it before creating a public release.
+
 ## Design Notes & Future Ideas
 
 For design decisions (such as the gray `?` badge, `ENABLE_STARTUP_CHECK`, and Chrome's 400-day cookie cap) and discussion of a possible future Options UI, see [DESIGN_NOTES.md](DESIGN_NOTES.md).
